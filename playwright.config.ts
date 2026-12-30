@@ -29,12 +29,12 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      testIgnore: /api\.spec\.ts/,
+      testIgnore: /api[\w-]*\.spec\.ts/,
       use: { ...devices['Desktop Chrome'] },
     },
     {
       name: 'api',
-      testMatch: /api\.spec\.ts/,
+      testMatch: /api[\w-]*\.spec\.ts/,
       use: { baseURL: 'https://jsonplaceholder.typicode.com' },
     },
     // {

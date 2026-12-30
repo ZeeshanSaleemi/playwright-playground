@@ -83,13 +83,13 @@ test('special characters and unicode survive the round trip @regression @api', a
 
 // ---------- SECURITY ----------
 
-test('SQL injection in the path does not cause a server error @regression @api', async ({ request }) => {
+test('SQL injection in the path does not cause a server error @regression @api @security', async ({ request }) => {
   const response = await request.get("/posts/1' OR '1'='1");
   expect(response.status()).toBeLessThan(500);
   expect(response.status()).not.toBe(200);
 });
 
-test('error response does not leak internals @regression @api', async ({ request }) => {
+test('error response does not leak internals @regression @api @security', async ({ request }) => {
   const response = await request.get('/posts/99999');
   const text = (await response.text()).toLowerCase();
 

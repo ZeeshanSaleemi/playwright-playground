@@ -13,6 +13,7 @@ This project automates UI, auth, and link-integrity tests against a locally serv
 - Footer link reachability (HTTP status checks)
 - Internal link format validation
 - Login and signup flows (form validation, success/error states, session storage)
+- API testing against two public APIs (status codes, data shape, filtering, negative and edge cases, permission checks)
 
 ---
 
@@ -34,7 +35,7 @@ This project automates UI, auth, and link-integrity tests against a locally serv
 ```
 playwright-playground/
 ├── .github/workflows/
-│   └── playwright.yml          # CI pipeline (runs on PR to develop/main)
+│   └── playwright.yml          # CI pipeline (runs on PRs to main only)
 ├── pages/
 │   ├── AuthPage.ts             # Abstract base class for login/signup pages
 │   ├── HomePage.ts             # Page object for the homepage
@@ -42,6 +43,8 @@ playwright-playground/
 │   ├── SignupPage.ts           # Page object for signup (extends AuthPage)
 │   └── FooterPage.ts           # Page object for footer interactions
 ├── tests/
+│   ├── api.spec.ts             # API tests (JSONPlaceholder)
+│   ├── api-auth.spec.ts        # API login & permission tests (Restful Booker)
 │   ├── homepage.spec.ts        # Homepage UI tests
 │   ├── links.spec.ts           # Footer & internal link validation tests
 │   ├── login.spec.ts           # Login flow tests
@@ -103,6 +106,8 @@ npm run test:smoke
 npm run test:regression
 npm run test:auth
 npm run test:navigation
+npm run test:api        # all API tests (both API test files)
+npm run test:security   # API security tests (login, permissions, SQL injection, error leaks)
 ```
 
 **Run tests in headed mode**
@@ -152,6 +157,28 @@ npm run demo:clean             # delete allure-results-demo/
 
 ---
 
+## Playwright Projects
+
+`playwright.config.ts` defines two projects. `npm test` runs both.
+
+| Project | What It Runs | Base URL |
+|---|---|---|
+| `chromium` | All UI test files, using Desktop Chrome settings | `http://localhost:3000` (local site) |
+| `api` | `api.spec.ts` and `api-auth.spec.ts` | `https://jsonplaceholder.typicode.com` |
+
+The `api` project has its own `baseURL` because the tests in `api.spec.ts` use short paths such as `/posts/1`. With the default `baseURL`, those requests would go to the local news site instead of the API.
+
+`api-auth.spec.ts` calls a different API (`https://restful-booker.herokuapp.com`) using full URLs, so it doesn't depend on the `baseURL`.
+
+Run a single project:
+
+```bash
+npx playwright test --project=chromium
+npx playwright test --project=api
+```
+
+---
+
 ## Page Object Model
 
 This project follows the **Page Object Model (POM)** pattern — each page has a dedicated class that encapsulates its locators and interactions. Tests never define selectors directly; they call methods on page objects instead.
@@ -180,8 +207,10 @@ FooterPage      ← used by tests/links.spec.ts
 |---|---|
 | `homepage.spec.ts` | Title, article cards, navigation links, link format |
 | `links.spec.ts` | Footer link reachability (HTTP), internal link format |
-| `login.spec.ts` | Login form, success redirect, error states, session storage |
+| `login.spec.ts` | Login form, masked password field, success redirect, error states, session storage |
 | `signup.spec.ts` | Signup form, success redirect, all validation error states |
+| `api.spec.ts` | JSONPlaceholder API: status codes, data shape, filtering, creating a post, negative and edge cases, SQL injection and error-leak checks |
+| `api-auth.spec.ts` | Restful Booker API: valid and invalid login, deleting a booking with and without a token |
 | `sample-results.spec.ts` | Demo: passing, failing, skipped, and flaky test examples |
 
 ---
@@ -207,3 +236,19 @@ The pipeline:
 4. Installs Chromium with system dependencies
 5. Runs all Playwright tests
 6. Uploads the HTML report as a downloadable artifact (retained for 30 days)
+
+The runner is pinned to `ubuntu-24.04` because `ubuntu-latest` moved to a version Playwright doesn't support yet.
+
+> The API tests call two external public APIs (JSONPlaceholder and Restful Booker), so CI can occasionally fail because of a network problem or an API outage rather than a bug in this project. If only API tests failed, try re-running the job first.
+
+---
+
+## Contributing
+
+1. Create a branch from `main`
+2. Commit your changes, push the branch, and open a pull request to `main`
+3. Wait for CI to pass (green)
+4. Squash and merge the pull request
+5. Delete the branch
+
+> **Windows PowerShell:** put quotes around tags, because `@` is a special character there: `npx playwright test --grep "@smoke"`. Or use the npm scripts, such as `npm run test:smoke`.
