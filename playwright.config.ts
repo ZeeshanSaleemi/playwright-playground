@@ -29,7 +29,13 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+      testIgnore: /api\.spec\.ts/,
       use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'api',
+      testMatch: /api\.spec\.ts/,
+      use: { baseURL: 'https://jsonplaceholder.typicode.com' },
     },
     // {
     //   name: 'firefox',
