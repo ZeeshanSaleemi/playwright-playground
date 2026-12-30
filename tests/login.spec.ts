@@ -73,4 +73,9 @@ test.describe('Log In', () => {
     await loginPage.signupLink.click();
     await expect(page).toHaveURL(/signup/);
   });
+
+  test('password field is masked @regression @auth', async () => {
+    await expect(loginPage.passwordInput).toHaveAttribute('type', 'password');
+  });
+
 });
