@@ -1,7 +1,7 @@
 name: Playwright Tests
 
 # ── SECTION 1: TRIGGER ──────────────────────────────────────────────────────
-# Runs this workflow whenever code is pushed to the main branch.
+# Runs this workflow on every pull request that targets the main branch.
 on:
   pull_request:
     branches: [ main ]
@@ -49,10 +49,9 @@ jobs:
       # needed. The CI=true env var is set automatically by GitHub Actions,
       # which enables retries and forces a fresh server start (per your config).
       #
-      # NOTE: Your config has `headless: false`. On a Linux runner with no
-      # display, this will cause tests to fail. Change it to `headless: true`
-      # (or use `headless: !!process.env.CI ? false : true`) in
-      # playwright.config.ts to fix this before pushing.
+      # NOTE: The runner has no display, so browsers must run headless here.
+      # playwright.config.ts already handles this: it uses headless mode when
+      # the CI env var is set, and opens a visible browser on local runs.
       - name: Run Playwright tests
         run: npx playwright test
 
