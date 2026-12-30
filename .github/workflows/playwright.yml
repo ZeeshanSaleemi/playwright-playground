@@ -10,7 +10,7 @@ on:
 # A workflow is made of one or more "jobs". Each job runs in a fresh VM.
 jobs:
   test:
-    runs-on: ubuntu-latest   # Use the latest Ubuntu image provided by GitHub
+    runs-on: ubuntu-24.04   # Pinned: ubuntu-latest moved to a version Playwright doesn't support yet
 
     steps:
       # ── STEP 1: CHECKOUT ──────────────────────────────────────────────────
