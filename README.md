@@ -191,6 +191,14 @@ This setup is local to each laptop and is not stored in this repo, so each perso
 
 While learning, keep Claude Code in manual permission mode (so it asks before editing files or running commands), and start the local site with `node serve.js` before asking it to look at the app. It is only for exploring and drafting: any test the AI writes must be reviewed and run by a person before it is committed.
 
+Playwright also ships three optional test agents: a planner (explores a page and writes a test plan), a generator (turns an approved plan into tests) and a healer (diagnoses failing tests). They need Playwright 1.56 or newer. To add them locally:
+
+```bash
+npx playwright init-agents --loop=claude
+```
+
+This creates local files (`.mcp.json`, `specs/`, `tests/seed.spec.ts`, `.claude/agents/`). Do not commit them as they are; the seed file is an empty placeholder and would run in the test suite. Use the agents one at a time: approve the plan before generating tests, and never let the healer change an assertion just to make a test pass. Review and run everything they produce before committing it.
+
 ---
 
 ## Page Object Model
