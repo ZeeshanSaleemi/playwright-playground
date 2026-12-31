@@ -179,6 +179,20 @@ npx playwright test --project=api
 
 ---
 
+## AI-assisted testing (optional)
+
+Playwright MCP lets an AI assistant such as Claude Code open and look at the app in a browser (requires Claude Code to be installed).
+
+```bash
+claude mcp add playwright -- npx @playwright/mcp@latest
+```
+
+This setup is local to each laptop and is not stored in this repo, so each person runs the command themselves.
+
+While learning, keep Claude Code in manual permission mode (so it asks before editing files or running commands), and start the local site with `node serve.js` before asking it to look at the app. It is only for exploring and drafting: any test the AI writes must be reviewed and run by a person before it is committed.
+
+---
+
 ## Page Object Model
 
 This project follows the **Page Object Model (POM)** pattern — each page has a dedicated class that encapsulates its locators and interactions. Tests never define selectors directly; they call methods on page objects instead.
