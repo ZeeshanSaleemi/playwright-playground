@@ -37,6 +37,11 @@ export class HomePage {
     return headline;
   }
 
+  /** Return the headline text of every article card, in page order */
+  async getHeadlines(): Promise<string[]> {
+    return this.articleCards.locator('h3').allInnerTexts();
+  }
+
   // Step 5: Define assertions as methods (optional but very clean)
 
   /** Assert the page title contains 'Daily News' */

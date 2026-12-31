@@ -40,4 +40,13 @@ test.describe('Homepage', () => {
     expect(count).toBeGreaterThan(5);
     console.log(`Found ${count} nav links`);
   });
+
+  test('every article card has a non-empty headline @regression', async () => {
+    await expect(homePage.articleCards).toHaveCount(6);
+    const headlines = await homePage.getHeadlines();
+    for (const headline of headlines) {
+      expect(headline.trim()).not.toBe('');
+    }
+    console.log(`Found ${headlines.length} non-empty headlines`);
+  });
 });
