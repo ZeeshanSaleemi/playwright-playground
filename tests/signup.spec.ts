@@ -37,6 +37,17 @@ test.describe('Sign Up', () => {
     await signupPage.assertErrorVisible('Full name is required');
   });
 
+  test('whitespace-only name is treated as empty @regression @auth', async ({ page }) => {
+    await signupPage.signUp({
+      name: '   ',
+      email: 'qa.whitespace@example.com',
+      password: 'FakePass123',
+    });
+
+    await signupPage.assertErrorVisible('Full name is required');
+    expect(await page.evaluate(() => localStorage.getItem('dn_users'))).toBeNull();
+  });
+
   test('missing email shows error @regression @auth', async () => {
     await signupPage.fillName('Jane Doe');
     await signupPage.submit();
