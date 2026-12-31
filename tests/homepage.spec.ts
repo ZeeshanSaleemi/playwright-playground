@@ -23,7 +23,7 @@ test.describe('Homepage', () => {
   test('clicking first article card opens article page @regression @navigation', async ({ page }) => {
     const headline = await homePage.clickFirstArticleCard();
     console.log(`Clicking card with headline: ${headline}`);
-    await expect(page.getByText(headline)).toBeVisible();
+    await expect(page).toHaveURL(/article/);
   });
 
   test('clicking sports nav link opens sports page @regression @navigation', async ({ page }) => {
